@@ -148,7 +148,7 @@ extension (`ms-python.debugpy`), recommended in `.vscode/extensions.json`.
 |-------|------|------|
 | app | `app:run` | uvicorn with `--reload` on port 8000 |
 | app | `app:debug` | uvicorn without reload, `justMyCode: false` |
-| test | `test:run` / `test:cov` | pytest / pytest with coverage gate + `htmlcov/` |
+| test | `test:run` / `test:cov` | pytest / pytest with coverage gate + html/lcov reports in `coverage/` |
 | test | `test:file` | debug the test file open in the editor |
 | test | `test:live` | live tests against the MongoDB in `.env` (see below) |
 | quality | `quality:lint` / `quality:complexity` / `quality:security` / `quality:reqs` | prospector profiles and scanreq (see below) |
@@ -191,8 +191,8 @@ uv pip install -U -r requirements-dev.txt
 pytest
 # with coverage: fails below the threshold set in pyproject.toml ([tool.coverage.report].fail_under)
 pytest --cov
-# html report in ./htmlcov
-pytest --cov --cov-report=html
+# html + lcov reports in ./coverage (coverage/html/, coverage/lcov.info)
+pytest --cov --cov-report=html --cov-report=lcov
 ```
 
 Known bugs are pinned with `@pytest.mark.xfail(strict=True, reason="BUG: ...")`:

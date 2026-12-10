@@ -37,12 +37,12 @@
             "presentation": { "group": "2-test", "order": 1 }
         },
         {
-            // coverage gate from pyproject.toml; html report in ./htmlcov
+            // coverage gate from pyproject.toml; html + lcov reports in ./coverage
             "name": "test:cov",
             "type": "debugpy",
             "request": "launch",
             "module": "pytest",
-            "args": ["--cov", "--cov-report=term-missing", "--cov-report=html"],
+            "args": ["--cov", "--cov-report=term-missing", "--cov-report=html", "--cov-report=lcov"],
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal",
             "presentation": { "group": "2-test", "order": 2 }

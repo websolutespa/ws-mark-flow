@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 # ---- tests & coverage -------------------------------------------------------
 # `pytest`        -> fast run, no coverage
 # `pytest --cov`  -> coverage report, fails below [tool.coverage.report].fail_under
+# reports (html, lcov, xml) are written under ./coverage (gitignored)
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
@@ -26,3 +27,12 @@ exclude_also = [
     "if __name__ == .__main__.:",
     "if TYPE_CHECKING:",
 ]
+
+[tool.coverage.html]
+directory = "coverage/html"
+
+[tool.coverage.lcov]
+output = "coverage/lcov.info"
+
+[tool.coverage.xml]
+output = "coverage/coverage.xml"
